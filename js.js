@@ -25,7 +25,7 @@ function Book(title, author, pages, read) {
   this.author = author;
   this.pages = pages;
   this.id = crypto.randomUUID();
-  this.height = Math.random() * 40 + 60;
+  this.height = Math.random() * 30 + 60;
   this.width = `${pages / 5}`;
   this.read = read;
   this.color = spineColors[Math.floor(Math.random() * spineColors.length)];
