@@ -20,20 +20,22 @@ const spineColors = [
   "#dc8920",
 ];
 
-function Book(title, author, pages, read) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.id = crypto.randomUUID();
-  this.height = Math.random() * 30 + 60;
-  this.width = `${pages / 5}`;
-  this.read = read;
-  this.color = spineColors[Math.floor(Math.random() * spineColors.length)];
-}
+class Book {
+  constructor(title, author, pages, read) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.id = crypto.randomUUID();
+    this.height = Math.random() * 30 + 60;
+    this.width = pages / 5;
+    this.read = read;
+    this.color = spineColors[Math.floor(Math.random() * spineColors.length)];
+  }
 
-Book.prototype.toggleRead = function () {
-  this.read = !this.read;
-};
+  toggleRead() {
+    this.read = !this.read;
+  }
+}
 
 function addBookToLibrary(title, author, pages, read) {
   const book = new Book(title, author, pages, read);
@@ -63,9 +65,7 @@ addBookToLibrary(
 );
 
 newBook.addEventListener("click", () => {
-  !form.classList.contains("form-hidden")
-    ? form.classList.add("form-hidden")
-    : form.classList.remove("form-hidden");
+  !form.classList.toggle("form-hidden");
 });
 
 function createBook(book) {
